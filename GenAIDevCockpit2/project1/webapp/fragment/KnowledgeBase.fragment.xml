@@ -1,0 +1,155 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified"
+    xmlns:tnt="sap.tnt"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout"
+    xmlns:fb="sap.ui.comp.filterbar"
+    controllerName="aidevcp.ns.project1.controller.KnowB"
+>
+    <Dialog
+        resizable="false"
+        contentWidth="80%"
+        contentHeight="80%"
+        title="Knowledge Base"
+    >
+     <Panel>
+            <!-- DynamicPage Title -->
+            <headerToolbar>
+                <!-- <OverflowToolbar>
+                    <Title text="Panel with picture" />
+                </OverflowToolbar> -->
+            </headerToolbar>
+            <content>
+                <VBox>
+                <fb:FilterBar
+                        persistencyKey="myPersKey"
+                        useToolbar="false"
+                        search="onSearch"
+                        filterChange=".onFilterChange"
+                        afterVariantLoad=".onAfterVariantLoad"
+                    >
+                        <fb:filterGroupItems>
+                            <fb:FilterGroupItem
+                                name="Search"
+                                label="Search"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <SearchField
+                                        width="100%"
+                                        search="onSearch"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="Start Date"
+                                label="Start Date"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <DatePicker
+                                        value="{products>DateOfSale}"
+                                        valueFormat="yyyy-MM-dd"
+                                        displayFormat="long"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="End Date"
+                                label="End Date"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <DatePicker
+                                        value="{products>DateOfSale}"
+                                        valueFormat="yyyy-MM-dd"
+                                        displayFormat="long"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                        
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                 <Table
+                        sticky="ColumnHeaders"
+                       
+                        items="{kModel>/}"
+                    >
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title
+                                    text="Knowledge Base"
+                                    level="H2"
+                                />
+                                <ToolbarSpacer />
+                                <Button text="Go Back" press="onNavBack"/>
+                                <Button
+                                    tooltip="Sort"
+                                    icon="sap-icon://sort"
+                                    press="handleSortButtonPressed"
+                                />
+                                <Button
+                                    tooltip="Excel Download"
+                                    icon="sap-icon:///download"
+                                    press="dlUserListLog"
+                                />
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <columns>
+                            <Column width="12em">
+                                <Text text="{i18n>fileName}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>fileDesc}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>uplBy}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>uplDate}" />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{kModel>fileName}" />
+                                    <Text text="{kModel>fileDesc}" />
+                                    <Text text="{kModel>uplBy}" />
+                                    <Text text="{kModel>uplDate}" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                   </VBox>
+            </content>
+        </Panel>
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="{i18n>addFile}"
+                    type="Emphasized"
+                    press="openAddFileFr"
+                
+                    class="sapUiTinyMarginEnd"
+                />
+                <Button
+                    text="{i18n>delete}"
+                    press=""
+                   
+                    class="sapUiTinyMarginEnd"
+                />
+
+                <Button
+                    press="closeAdminLogListFragment"
+                    text="{i18n>close}"
+                />
+            </Toolbar>
+        </footer>
+    </Dialog>
+</core:FragmentDefinition>

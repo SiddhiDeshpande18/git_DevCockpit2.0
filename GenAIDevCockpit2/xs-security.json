@@ -1,0 +1,75 @@
+{
+  "xsappname": "GenAIDevCockpit2-${space-guid}",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of called application",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.user",
+      "description": "UAA"
+    },
+    {
+      "name": "uaa.user",
+      "description": "UAA"
+    },
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Admin Access for Deleting Files from Object Store"
+    },
+    {
+      "name": "$XSAPPNAME.Client",
+      "description": "Client Access"
+    },
+    {
+      "name": "$XSAPPNAME.Developer",
+      "description": "Developer Access"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Token_Exchange",
+      "description": "UAA",
+      "scope-references": [
+        "uaa.user",
+        "$XSAPPNAME.user"
+      ]
+    },
+    {
+      "name": "UserRolesEdit",
+      "description": "Role for creating, editing, deleting User Roles",
+      "scope-references": [
+        "$XSAPPNAME.Admin"
+      ]
+    },
+    {
+      "name": "ZRole_GENAI_CLIENT_APPS",
+      "description": "Role for external clients to access",
+      "scope-references": [
+        "$XSAPPNAME.Client"
+      ]
+    },
+    {
+      "name": "ZRole_GENAI_APPS",
+      "description": "Role for developers to access",
+      "scope-references": [
+        "$XSAPPNAME.Developer"
+      ]
+    },
+    {
+      "name": "Gen_AI_Dev_Cockpit2_role",
+      "description": "New app Role for developers to access",
+      "scope-references": [
+        "$XSAPPNAME.Developer"
+      ]
+    }
+  ],
+  "authorities": [
+    "$ACCEPT_GRANTED_AUTHORITIES"
+  ],
+  "xsenableasyncservice": "true",
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "https://**cg-pbs-genai-dev-gen-2046ba58.cfapps.eu10-004.hana.ondemand.com/**"
+    ],
+    "system-attributes": []
+  }
+}

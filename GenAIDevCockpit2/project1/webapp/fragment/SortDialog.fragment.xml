@@ -1,0 +1,46 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <ViewSettingsDialog confirm="handleSortDialogConfirm">
+        <sortItems>
+            <ViewSettingsItem
+                text="Username"
+                enabled="{= ${switchFragments>/frg/frName} === 'admin' ? true : false }"
+                key="USERNAME"
+            />
+            <ViewSettingsItem
+                text="Email"
+                enabled="{= ${switchFragments>/frg/frName} === 'admin' ? true : false }"
+                key="EMAIL_ID"
+             
+            />
+            <ViewSettingsItem
+                text="Project"
+                key="project"
+                selected="true"
+            />
+            <ViewSettingsItem
+                text="Date"
+                key="date"
+                
+            />
+            <ViewSettingsItem
+                text="Total Duration"
+                key="totalDuration"
+            />
+            <ViewSettingsItem
+                text="Total Tokens Consumed"
+                key="totalTokensConsumed"
+            />
+            <ViewSettingsItem
+                text="Total Sessions"
+                key="totalSessions"
+            />
+             <ViewSettingsItem
+                text="Model Token"
+                key="model_name"
+            />
+        </sortItems>
+    </ViewSettingsDialog>
+</core:FragmentDefinition>

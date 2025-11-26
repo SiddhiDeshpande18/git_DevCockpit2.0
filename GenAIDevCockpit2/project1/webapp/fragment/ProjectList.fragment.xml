@@ -1,0 +1,9 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog title="Project Lists" resizable="true">
+        <content>
+            <List id="projectList" items="{prjModel>/projects}">
+                <StandardListItem title="{prjModel>project}" type="Active" press="onProjectSelected" selected="true"/>
+            </List>
+        </content>  
+    </Dialog>
+</core:FragmentDefinition>

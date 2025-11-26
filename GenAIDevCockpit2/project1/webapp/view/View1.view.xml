@@ -1,0 +1,514 @@
+<mvc:View
+    controllerName="aidevcp.ns.project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:fr="sap.ui.layout.form"
+    xmlns:tnt="sap.tnt"
+    displayBlock="true"
+    xmlns:core="sap.ui.core"
+    height="100%"
+    xmlns:unified="sap.ui.unified"
+>
+    <!-- <Page id="page" title="{i18n>title}"> -->
+    <!-- <Page
+        id="dynamicPageId"
+        showHeader="false" showFooter="false"  > -->
+    <tnt:ToolPage id="toolPage">
+        <!-- <content> -->
+        <!-- <VBox id="vbx" > -->
+        <!-- <IconTabBar
+                    id="idIconTabBarNoIcons" 
+                backgroundDesign="Translucent"
+                select="onIconTabBarselect"
+                >
+                    <items>
+                        <IconTabFilter
+                            text="User Log"
+                            key="ulMaster"
+                        >
+                       -->
+        <!-- <Button text="{i18n>usrLDet}" id="usrLogBtn" type="Emphasized" class="sapUiTinyMarginBottom" icon="sap-icon://person-placeholder" press="onAdminLogIconTabBarPress"/>
+                        <Button text="{i18n>admLog}" id="admLogBtn" type="Emphasized" class="sapUiTinyMarginBottom" icon="sap-icon://person-placeholder" press="onAdminLogIconTabBarPress"/> -->
+        <tnt:header>
+            <tnt:ToolHeader>
+                <Button
+                    id="sideNavToggle"
+                    text="{i18n>toggleMenu}"
+                    icon="sap-icon://menu2"
+                    press="onToggle"
+                />
+                <!-- </ToolbarSpacer>
+              <Select
+                        forceSelection="true"
+                        items="{
+							path: 'aiModels>/'
+						}"
+                        class=""
+                    >
+                        <core:Item
+                            key="{aiModels>key}"
+                            text="{aiModels>modelName}"
+                        />
+                    </Select>
+                    <Button
+                        icon="sap-icon://action-settings"
+                        type="Transparent"
+                        press="openSettings"
+                    /> -->
+            </tnt:ToolHeader>
+        </tnt:header>
+        <!-- <Button id="sideNavToggle" text="{i18n>toggleMenu}"  icon="sap-icon://menu2" press="onToggle"/> -->
+
+        <tnt:sideContent>
+            <tnt:SideNavigation
+                width="100%"
+                id="sideNavigation"
+                selectedKey="bdPMO"
+                expanded="true"
+            >
+                <tnt:NavigationList
+                    id="navigationList"
+                    selectedKey="bdPMO"
+                    visible="true"
+                    class="sapUiMediumMarginBottom"
+                    itemPress="onListItemPress"
+                >
+                    <tnt:NavigationListItem
+                        text="{i18n>usrLDet}"
+                        key="userLogKey"
+                        icon="sap-icon://person-placeholder"
+                    />
+                    <tnt:NavigationListItem
+                        text="{i18n>admLog}"
+                        key="adminLogKey"
+                        icon="sap-icon://account"
+                    />
+                    <tnt:NavigationListItem
+                        text="{i18n>knowB}"
+                        key="knowlegdeB"
+                        icon="sap-icon://favorite-list"
+                    />
+                    <tnt:NavigationListItem
+                        text="{i18n>prmLib}"
+                        key="promptlib"
+                        icon="sap-icon://dimension"
+                    />
+
+                    <tnt:NavigationListGroup
+                        id="navlistgrp2"
+                        text="{i18n>navGrp}"
+                        
+                    >
+                        <tnt:NavigationListItem
+                            text="{i18n>bdPMO}"
+                            key="bdPMO"
+                            icon="sap-icon://wrench"
+                        />
+                        <tnt:NavigationListItem
+                            text="{i18n>uscreate}"
+                            icon="sap-icon://crm-sales"
+                            key="usrCr"
+                        />
+                        <tnt:NavigationListItem
+                            text="{i18n>fcFSD}"
+                            key="fcFSD"
+                            icon="sap-icon://customer-and-contacts"
+                        />
+                        <tnt:NavigationListItem
+                            text="{i18n>osdTSD}"
+                            key="osdTSD"
+                            icon="sap-icon://customer-financial-fact-sheet"
+                        />
+                        <tnt:NavigationListItem
+                            text="{i18n>codegen}"
+                            key="cdGen"
+                            icon="sap-icon://employee"
+                        />
+                        <tnt:NavigationListItem
+                            text="{i18n>codeRem}"
+                            key="cdRem"
+                            icon="sap-icon://employee-pane"
+                        />
+                        <tnt:NavigationListItem
+                            text="{i18n>codeSum}"
+                            key="cdSum"
+                            icon="sap-icon://employee"
+                        />
+                        <!-- <tnt:NavigationListItem
+                            text="{i18n>more}"
+                            key="more"
+                            icon="sap-icon://eraser"
+                        /> -->
+                        <tnt:NavigationListItem
+                            text="{i18n>tut}"
+                            key="tutKey"
+                            icon="sap-icon://eraser"
+                        />
+                    </tnt:NavigationListGroup>
+                </tnt:NavigationList>
+                <tnt:fixedItem>
+                    <tnt:NavigationList
+                        id="navigationList3"
+                        selectedKey=""
+                        itemPress="onListItemPress"
+                    >
+                        <tnt:NavigationListItem
+                            text="{i18n>fb}"
+                            key="fb"
+                            icon="sap-icon://feedback"
+                        />
+                    </tnt:NavigationList>
+                </tnt:fixedItem>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+        <tnt:mainContents>
+            <ScrollContainer
+                id=""
+                horizontal="false"
+                vertical="true"
+                height="100%"
+                class=""
+            >
+                <VBox
+                    class="sapUiSmallMargin"
+                    backgroundDesign="Solid"
+                >
+                    <HBox
+                        alignContent="SpaceAround"
+                        justifyContent="End"
+                        class="sapUiTinyMarginBottom borderClass"
+                    >
+                        <ComboBox
+                            tooltip="Select AI Model"
+                            id="selModel"
+                            items="{
+							path: 'viewModel>/gptModels',
+                            sorter: {
+                            path: 'aiType',
+                            group: true
+                            }
+						}"
+                        selectionChange="onAIselect"
+                        selectedKey="d7bcd076748c9c61"
+                            class=""
+                        >
+                            <core:Item
+                                key="{viewModel>key}"
+                                text="{viewModel>text}"
+                            />
+                        </ComboBox>
+                        <Button
+                            icon="sap-icon://action-settings"
+                            type="Transparent"
+                            press="openSettings"
+                        />
+                    </HBox>
+                    <fr:SimpleForm
+                        id="SimpleFormChange"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        title=""
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="12"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="0"
+                        emptySpanL="0"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="2"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                        class="borderClass"
+                    >
+                        <fr:content>
+                            <core:Title text="{i18n>msg}" />
+                            <VBox width="100%">
+                                <HBox visible="true">
+                                    <Label
+                                        text="{i18n>sysKey}"
+                                        tooltip="System Key"
+                                        showColon="true"
+                                    />
+                                    <core:Icon
+                                        src="sap-icon://message-information"
+                                        class="sapUiTinyMarginBegin"
+                                        tooltip="{i18n>sysTooltip}"
+                                    />
+                                </HBox>
+                                <HBox>
+                                    <MultiInput
+                                        id="multiInputSystem"
+                                        valueHelpRequest="handleValueHelp"
+                                    >
+                                        <layoutData>
+                                            <FlexItemData growFactor="1" />
+                                        </layoutData>
+                                    </MultiInput>
+                                    <Button
+                                        icon="sap-icon://add"
+                                        id="sysAdd"
+                                        class="sapUiTinyMarginBegin"
+                                        press="addKey"
+                                    />
+                                </HBox>
+                            </VBox>
+                            <Label text="{i18n>msgDesc}" />
+                            <VBox>
+                                <HBox>
+                                    <TextArea
+                                        id="descTxtArea"
+                                        maxLength="true"
+                                        editable="false"
+                                        wrapping="Soft"
+                                        width="100%"
+                                        placeholder="Add your Message here"
+                                    >
+                                        <layoutData>
+                                            <FlexItemData growFactor="1" />
+                                        </layoutData>
+                                    </TextArea>
+                                    <Button
+                                        icon="sap-icon://resize"
+                                        class="sapUiTinyMarginBegin"
+                                        id="sysExpand"
+                                        press="onExpand"
+                                    />
+                                </HBox>
+                                <HBox justifyContent="End">
+                                    <Button
+                                        id="editSys"
+                                        text="{i18n>edit}"
+                                        class="sapUiTinyMarginEnd"
+                                        visible="false"
+                                        press="onSystemPromptEdit"
+                                    />
+                                    <Button
+                                        id="addExBtn"
+                                        text="{i18n>addEx}"
+                                        press="openAddExFragment"
+                                        class="sapUiTinyMarginEnd"
+                                    />
+                                    <Button
+                                        id="saveSysBtn"
+                                        text="{i18n>save}"
+                                        press="saveSys"
+                                        visible="false"
+                                        class="sapUiTinyMarginEnd"
+                                    />
+                                    <Button
+                                        id="deleteSysBtn"
+                                        icon="sap-icon://delete"
+                                        press="deleteSysPrompt"
+                                        visible="false"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </HBox>
+                            </VBox>
+                        </fr:content>
+                    </fr:SimpleForm>
+                    <fr:SimpleForm
+                        id="form9"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        title=""
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="12"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="0"
+                        emptySpanL="0"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="2"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                        class="borderClass"
+                    >
+                        <fr:content>
+                            <core:Title text="{i18n>files}" />
+
+                            <Label text="{i18n>selSavFile}" />
+                            <VBox width="100%">
+                                <Select
+                                    id="selDocList"
+                                    width="100%"
+                                    forceSelection="false"
+                                    items="{
+							path: 'ObjectFileList>/'
+						}"
+                                    change="selChangeDoc"
+                                >
+                                    <core:Item
+                                        key="{ObjectFileList>Key}"
+                                        text="{ObjectFileList>Name}"
+                                    />
+                                    <layoutData>
+                                        <FlexItemData growFactor="1" />
+                                    </layoutData>
+                                </Select>
+                                <HBox justifyContent="End">
+                                    <Button text="{i18n>uplNewFile}" visible="false" />
+                                     <unified:FileUploader id="fileUploader1" name="myFileUpload" uploadUrl="upload/" tooltip="{i18n>browseButtonTooltip}" icon="sap-icon://browse-folder" change="onUploadFile" />
+                                
+                                </HBox>
+
+                                <HBox class="sapUiTinyMargin">
+                                    <Text
+                                        id="docNameText"
+                                        visible="false"
+                                        class="sapUiTinyMarginEnd"
+                                    />
+                                    <Button
+                                        id="viewDocBtn"
+                                        visible="false"
+                                        icon="sap-icon://vds-file"
+                                        press="viewDoc"
+                                    />
+                                </HBox>
+                            </VBox>
+                        </fr:content>
+                    </fr:SimpleForm>
+                    <fr:SimpleForm
+                        id="form11"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        title=""
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="12"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="0"
+                        emptySpanL="0"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="2"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                        class="borderClass"
+                    >
+                        <fr:content>
+                            <core:Title text="{i18n>prompts}" />
+                            <!-- <Label text="{i18n>promptId}" />
+                    <Input/> -->
+                            <Label text="{i18n>selPrompt}" />
+                            <HBox>
+                                <MultiInput
+                                    id="multiInputPrompt"
+                                    width="100%"
+                                    fieldWidth="100%"
+                                    valueHelpRequest="handleValueHelp"
+                                >
+                                    <layoutData>
+                                        <FlexItemData growFactor="1" />
+                                    </layoutData>
+                                </MultiInput>
+                                <Button
+                                    icon="sap-icon://add"
+                                    id="promptAdd"
+                                    class="sapUiTinyMarginBegin"
+                                    press="addPromptFr"
+                                />
+                            </HBox>
+                            <Label text="{i18n>seltdPrompt}" />
+                            <VBox>
+                                <HBox>
+                                    <TextArea
+                                        id="descTxtAreaPrompt"
+                                        maxLength="true"
+                                        wrapping="Soft"
+                                        width="100%"
+                                        editable="false"
+                                        placeholder="Add your Prompt.."
+                                    >
+                                        <layoutData>
+                                            <FlexItemData growFactor="1" />
+                                        </layoutData>
+                                    </TextArea>
+                                    <Button
+                                        icon="sap-icon://resize"
+                                        id="prmExpand"
+                                        class="sapUiTinyMarginBegin"
+                                        press="onExpand"
+                                    />
+                                </HBox>
+                                <HBox justifyContent="End">
+                                    <Button
+                                        text="{i18n>edit}"
+                                        visible="false"
+                                        id="editPrm"
+                                        press="editPrompt"
+                                    />
+                                    <Button
+                                        id="savePrm"
+                                        text="{i18n>save}"
+                                        press="savePrompt"
+                                        visible="false"
+                                        class="sapUiTinyMarginEnd"
+                                    />
+                                    <Button
+                                        id="deletePrmBtn"
+                                        icon="sap-icon://delete"
+                                        press="deleteSysPrompt"
+                                        visible="true"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </HBox>
+                            </VBox>
+                        </fr:content>
+                    </fr:SimpleForm>
+                    <HBox
+                        justifyContent="End"
+                        class="sapUiTinyMarginTop sapUiTinyMarginBottom"
+                    >
+                        <Button
+                            text="{i18n>refresh}"
+                            class="sapUiTinyMarginEnd"
+                            press="onRefresh"
+                        />
+                        <Button
+                            text="{i18n>go}"
+                            press="onGo"
+                            type="Emphasized"
+                            class="sapUiTinyMarginEnd"
+                        />
+                    </HBox>
+                </VBox>
+            </ScrollContainer>
+        </tnt:mainContents>
+        <!-- </IconTabFilter>
+                        <IconTabFilter
+                            text="Admin Log" 
+                            key="adMaster"
+                        >
+                        </IconTabFilter>
+                    </items>
+                </IconTabBar> -->
+        <!-- </VBox>
+        </content> -->
+
+        <!-- DynamicPage Footer -->
+        <!-- <footer> -->
+        <!-- <OverflowToolbar va">
+                <ToolbarSpacer />
+                <Button
+                    type="Accept"
+                    text="Accept"
+                />
+                <Button
+                    type="Reject"
+                    text="Reject"
+                />
+            </OverflowToolbar> -->
+        <!-- </footer> -->
+    </tnt:ToolPage>
+    <!-- </Page> -->
+</mvc:View>

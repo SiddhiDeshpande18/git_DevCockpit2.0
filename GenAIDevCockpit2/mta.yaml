@@ -1,0 +1,120 @@
+_schema-version: "3.2"
+ID: GenAIDevCockpit2
+version: 0.0.1
+modules:
+  - name: GenAIDevCockpit2-router
+    type: approuter.nodejs
+    path: router
+    properties:
+      REQUEST_TRACE: true
+      SEND_XFRAMEOPTIONS: false
+      XS_APP_LOG_LEVEL: debug
+    requires:
+      - name: GenAIDevCockpit2-html5-repo-runtime
+      - name: portal_resources_GenAIDevCockpit2
+      - name: GenAIDevCockpit2-uaa
+      - name: GenAIDevCockpit2-destination-service
+        group: destinations
+        properties:
+          forwardAuthToken: false
+          name: ui5
+          url: https://ui5.sap.com
+      - name: GenAIDevCockpit2-connectivity
+    parameters:
+      disk-quota: 256M
+      memory: 256M
+  - name: GenAIDevCockpit2-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: GenAIDevCockpit2-repo-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - artifacts:
+            - aidevcpnsproject1.zip
+          name: aidevcpnsproject1
+          target-path: resources/
+  - name: aidevcpnsproject1
+    type: html5
+    path: project1
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build:cf
+      supported-platforms: []
+  - name: flp
+    type: com.sap.application.content
+    path: flp
+    requires:
+      - name: portal_resources_GenAIDevCockpit2
+        parameters:
+          content-target: true
+          service-key:
+            config:
+              content-endpoint: developer
+            name: content-deploy-key
+      - name: GenAIDevCockpit2-repo-host
+      - name: GenAIDevCockpit2-app-content
+      - name: GenAIDevCockpit2-uaa
+resources:
+  - name: GenAIDevCockpit2-uaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      config:
+        xsappname: GenAIDevCockpit2-${space-guid}
+      service-name: GenAIDevCockpit2-uaa
+      path: ./xs-security.json
+      service: xsuaa
+      service-plan: application
+  - name: GenAIDevCockpit2-html5-repo-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
+  - name: GenAIDevCockpit2-destination-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      config:
+        HTML5Runtime_enabled: false
+        init_data:
+          instance:
+            destinations:
+              - Authentication: NoAuthentication
+                Name: ui5
+                ProxyType: Internet
+                Type: HTTP
+                URL: https://ui5.sap.com
+            existing_destinations_policy: update
+        version: 1.0.0
+      service: destination
+      service-name: GenAIDevCockpit2-destination-service
+      service-plan: lite
+  - name: GenAIDevCockpit2-connectivity
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: connectivity
+      service-plan: lite
+  - name: GenAIDevCockpit2-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-name: GenAIDevCockpit2-html5-service
+      service-plan: app-host
+  - name: portal_resources_GenAIDevCockpit2
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: build-workzone-standard
+      service-plan: standard
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm install

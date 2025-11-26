@@ -1,0 +1,46 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified"
+	xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+	>
+	 <Dialog resizable="true" title="{i18n>addPrmDet}"> 
+     	<VBox class="sapUiSmallMargin">
+       
+			<f:SimpleForm
+			editable="true"
+			layout="ColumnLayout"
+			title=""
+			columnsM="2"
+			columnsL="2"
+			columnsXL="2"
+			>
+			<f:content>
+				<Label text="{i18n>prmID}" />
+				<Input value="{savePrmModel>/name}" editable="true" />
+				<Label text="{i18n>cat}" />
+				<Input value="{savePrmModel>/scenario}"/>					
+				<Label text="{i18n>msgType}" />
+				<Input value="{savePrmModel>/additionalInfo/msgType}"/>		
+				<Label text="{i18n>usrId}" />
+				<Input value="{savePrmModel>/spec/defaults/UserId}"/>
+				<Label text="{i18n>prompt}" />
+				<Input value="{savePrmModel>/spec/template/0/content}" editable="true"/>
+				<Label text="{i18n>updBy}" />
+				<Input value="{savePrmModel>/additionalInfo/updBy}" editable="false"/>
+				<Label text="{i18n>prjId}" />
+				<Input value="{savePrmModel>/spec/defaults/ProjectId}" editable="false"/>
+			</f:content>
+		</f:SimpleForm>
+		 	</VBox>
+        <footer>
+				<Toolbar>
+					<ToolbarSpacer/>
+                    <Button press="savePrompt" text="{i18n>save}"/>
+					<Button press="closeSysKeyFr" text="{i18n>cancel}"/>
+				</Toolbar>
+				
+			</footer> 
+     		 </Dialog>  
+</core:FragmentDefinition>

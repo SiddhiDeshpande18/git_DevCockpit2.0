@@ -1,0 +1,129 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "aidevcp.ns.project1",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.1",
+      "toolsId": "5b2c6656-d3f7-459c-9b60-8f7a58fe061b"
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "Zgenaidevcp2-display": {
+          "semanticObject": "Zgenaidevcp2",
+          "action": "display",
+          "title": "{{Zgenaidevcp2-display.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.141.1",
+      "libs": {
+        "sap.f": {},
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "aidevcp.ns.project1.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "flexibleColumnLayout",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "aidevcp.ns.project1.view",
+        "async": true
+      },
+      "routes": [
+        {
+          "name": "RouteView1",
+          "pattern": ":layout:",
+          "target": [
+            "TargetView1"
+          ]
+        },
+        {
+          "pattern": "{dispKey}/{aimodel}/DetailDetail/{layout}",
+          "name": "DetailDetail",
+          "target": [
+            "TargetView1",
+            "DetailDetail"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetView1": {
+          "id": "View1",
+          "controlAggregation": "beginColumnPages",
+          "name": "View1"
+        },
+        "DetailDetail": {
+          "name": "DetailDetail",
+          "id": "DetailDetail",
+          "controlAggregation": "midColumnPages"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "aidevcp.ns.project1.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+        "service": "aidevcp.ns.project1",
+        "public": false
+    }
+}

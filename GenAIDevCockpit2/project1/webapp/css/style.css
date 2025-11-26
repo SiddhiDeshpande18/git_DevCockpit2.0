@@ -1,0 +1,16 @@
+/* Enter your custom styles here */
+paddingClassBtm{
+    padding-bottom: 70px;
+}
+.borderClass{
+ border-bottom: 1px solid #ccc;
+ box-shadow: 0 0px 2px -2px rgba(0, 0, 0, 0.2)
+}
+.hideTitle{
+      margin-top: -30px;
+}
+/* remember to change this if using another dynamic page in this app */
+.sapFDynamicPageTitleMain>.sapFDynamicPageTitleMainInner .sapFDynamicPageTitleMainHeading {
+display:unset;
+width:100%;
+}

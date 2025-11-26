@@ -1,0 +1,445 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified"
+    xmlns:tnt="sap.tnt"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout"
+    xmlns:fb="sap.ui.comp.filterbar"
+>
+    <Dialog
+        resizable="false"
+        contentWidth="80%"
+        contentHeight="80%"
+        title="{path:'switchFragments>/frg/frName',formatter:'.formatter.userLogListTitle'} | {userInforModel>/firstname} {userInforModel>/lastname}"
+    >
+        <Panel>
+            <!-- DynamicPage Title -->
+            <headerToolbar>
+                <!-- <OverflowToolbar>
+                    <Title text="Panel with picture" />
+                </OverflowToolbar> -->
+            </headerToolbar>
+            <content>
+                <VBox>
+                    <fb:FilterBar
+                        persistencyKey="myPersKey"
+                        useToolbar="false"
+                        search="onSearch"
+                        filterChange=".onFilterChange"
+                        afterVariantLoad=".onAfterVariantLoad"
+                    >
+                        <fb:filterGroupItems>
+                            <fb:FilterGroupItem
+                                name="Search"
+                                label="Search"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <SearchField
+                                        width="100%"
+                                        search="onSearch"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="Start Date"
+                                label="Start Date"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <DatePicker
+                                        value="{products>DateOfSale}"
+                                        valueFormat="yyyy-MM-dd"
+                                        displayFormat="long"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="End Date"
+                                label="End Date"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                            >
+                                <fb:control>
+                                    <DatePicker
+                                        value="{products>DateOfSale}"
+                                        valueFormat="yyyy-MM-dd"
+                                        displayFormat="long"
+                                    />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="Email"
+                                label="Email"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                                hiddenFilter="{= ${switchFragments>/frg/frName} === 'admin' ? false : true }"
+                            >
+                                <fb:control>
+                                    <Input />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="ID"
+                                label="ID"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                                hiddenFilter="{= ${switchFragments>/frg/frName} === 'promptlibpr' ? false : true }"
+                            >
+                                <fb:control>
+                                    <Input value="" />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="Category"
+                                label="Category"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                                hiddenFilter="{= ${switchFragments>/frg/frName} === 'promptlibpr' ? false : true }"
+                            >
+                                <fb:control>
+                                    <Select
+                                        forceSelection="true"
+                                        items="{
+							            path: 'catModel>/'}"
+                                        selectedKey="bdPMO"
+                                        change="catSelChange"
+                                    >
+                                        <core:Item
+                                            key="{catModel>catkey}"
+                                            text="{catModel>catText}"
+                                        />
+                                    </Select>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="Message Type"
+                                label="Message Type"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                                hiddenFilter="{= ${switchFragments>/frg/frName} === 'promptlibpr' ? false : true }"
+                            >
+                                <fb:control>
+                                    <Select
+                                        forceSelection="false"
+                                        items="{
+							            path: 'msgtypeModel>/'
+					                    	}"
+                                    >
+                                        <core:Item
+                                            key="{msgtypeModel>msgkey}"
+                                            text="{msgtypeModel>msgText}"
+                                        />
+                                    </Select>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="Project ID"
+                                label="Project ID"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                                hiddenFilter="{= ${switchFragments>/frg/frName} === 'promptlibpr' ? false : true }"
+                            >
+                                <fb:control>
+                                    <Select
+                                        
+                                        forceSelection="false"
+                                        items="{
+							path: 'prjModel>/projects'
+						}"
+                                    >
+                                        <core:Item
+                                            key="{prjModel>project}"
+                                            text="{prjModel>project}"
+                                        />
+                                    </Select>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="User ID"
+                                label="User ID"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                                hiddenFilter="{= ${switchFragments>/frg/frName} === 'promptlibpr' ? false : true }"
+                            >
+                                <fb:control>
+                                    <Select
+                                       
+                                          forceSelection="false"
+                                    >
+                                        <!-- <core:Item
+                                           
+                                        /> -->
+                                    </Select>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="Date Added"
+                                label="Date Added"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                                hiddenFilter="{= ${switchFragments>/frg/frName} === 'promptlibpr' ? false : true }"
+                            >
+                                <fb:control>
+                                    <Input />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem
+                                name="Updated At"
+                                label="Updated At"
+                                groupName="Group1"
+                                visibleInFilterBar="true"
+                                hiddenFilter="{= ${switchFragments>/frg/frName} === 'promptlibpr' ? false : true }"
+                            >
+                                <fb:control>
+                                    <Input />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+
+                    <Table
+                        sticky="ColumnHeaders"
+                        visible="{path:'switchFragments>/frg/frName',formatter:'.formatter.listLogTablevisibilityUA'}"
+                        items="{path: 'UserloginModel>/', sorter: {path: 'date', descending: true}}"
+                    >
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title
+                                    text="{= ${switchFragments>/frg/frName} === 'admin' ? 'Admin Log List' : 'User List Log'}"
+                                    level="H2"
+                                />
+                                <ToolbarSpacer />
+                                <Button
+                                    tooltip="Sort"
+                                    icon="sap-icon://sort"
+                                    press="handleSortButtonPressed"
+                                />
+                                <Button
+                                    tooltip="Excel Download"
+                                    icon="sap-icon://excel-attachment"
+                                    press="onTableExport"
+                                />
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <columns>
+                            <Column
+                                width="10em"
+                                visible="{= ${switchFragments>/frg/frName} === 'admin' ? true : false }"
+                            >
+                                <Text text="{i18n>usrName}" />
+                            </Column>
+                            <Column
+                                visible="{= ${switchFragments>/frg/frName} === 'admin' ? true : false }"
+                            >
+                                <Text text="{i18n>email}" />
+                            </Column>
+                            <Column width="12em">
+                                <Text text="{i18n>project}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>date}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>totDur}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>tokUsd}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>noOfSesh}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>modelToken}" />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{UserloginModel>USERNAME}" />
+                                    <Text text="{UserloginModel>EMAIL_ID}" />
+                                    <Text text="{UserloginModel>project}" />
+                                    <Text text="{UserloginModel>date}" />
+                                    <Text
+                                        text="{UserloginModel>totalDuration}"
+                                    />
+                                    <Text
+                                        text="{UserloginModel>totalTokensConsumed}"
+                                    />
+                                    <Text
+                                        text="{UserloginModel>totalSessions}"
+                                    />
+                                    <List items="{UserloginModel>models}">
+                                        <items>
+                                            <CustomListItem>
+                                                <Text
+                                                    text="{parts: [{path: 'UserloginModel>model_name'}, {path: 'UserloginModel>tokens_used'}], formatter: '.formatter.formatModelUsage'}"
+                                                />
+                                            </CustomListItem>
+                                        </items>
+                                    </List>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                    <Table
+                        sticky="ColumnHeaders"
+                        visible="{= ${switchFragments>/frg/frName} === 'knowlB' ? true : false }"
+                        items="{kModel>/}"
+                    >
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title
+                                    text="Knowledge Base"
+                                    level="H2"
+                                />
+                                <ToolbarSpacer />
+                                <Button
+                                    tooltip="Sort"
+                                    icon="sap-icon://sort"
+                                    press="handleSortButtonPressed"
+                                />
+                                <Button
+                                    tooltip="Excel Download"
+                                    icon="sap-icon:///download"
+                                    press="dlUserListLog"
+                                />
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <columns>
+                            <Column width="12em">
+                                <Text text="{i18n>fileName}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>fileDesc}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>uplBy}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>uplDate}" />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{kModel>fileName}" />
+                                    <Text text="{kModel>fileDesc}" />
+                                    <Text text="{kModel>uplBy}" />
+                                    <Text text="{kModel>uplDate}" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                    <Table
+                        sticky="ColumnHeaders"
+                        visible="{= ${switchFragments>/frg/frName} === 'promptlibpr' ? true : false }"
+                        items="{allPromptsModel>/}"
+                    >
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title
+                                    text="{i18n>prmReg}"
+                                    level="H2"
+                                />
+                                <ToolbarSpacer />
+                                <Button
+                                    tooltip="Sort"
+                                    icon="sap-icon://sort"
+                                    press="handleSortButtonPressed"
+                                />
+                                <Button
+                                    tooltip="Excel Download"
+                                    icon="sap-icon:///download"
+                                    press="dlUserListLog"
+                                />
+                            </OverflowToolbar>
+                        </headerToolbar>
+                        <columns>
+                            <Column width="10rem">
+                                <Text
+                                    text="{i18n>id}"
+                                    wrapping="true"
+                                />
+                            </Column>
+                            <Column width="20rem">
+                                <Text
+                                    text="{i18n>prmTemp}"
+                                    maxLines="5"
+                                />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>dateAdd}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>cat}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>prjId}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>msgtype}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>userID}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>prmID}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>updBy}" />
+                            </Column>
+                            <Column>
+                                <Text text="{i18n>updAt}" />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{allPromptsModel>ID}" />
+                                    <Text
+                                        text="{allPromptsModel>Prompt_Template}"
+                                    />
+                                    <Text text="{allPromptsModel>Date_Added}" />
+                                    <Text text="{allPromptsModel>Category}" />
+                                    <Text text="{allPromptsModel>ProjectId}" />
+                                    <Text text="{allPromptsModel>MsgType}" />
+                                    <Text text="{allPromptsModel>UserId}" />
+                                    <Text text="{allPromptsModel>PromptId}" />
+                                    <Text text="{allPromptsModel>UpdatedBy}" />
+                                    <Text text="{allPromptsModel>UpdatedAt}" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </VBox>
+            </content>
+        </Panel>
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="{i18n>addFile}"
+                    type="Emphasized"
+                    press="openAddFileFr"
+                    visible="{= ${switchFragments>/frg/frName} === 'knowlB' ? true : false }"
+                    class="sapUiTinyMarginEnd"
+                />
+                <Button
+                    text="{i18n>delete}"
+                    press=""
+                    visible="{= ${switchFragments>/frg/frName} === 'knowlB' ? true : false }"
+                    class="sapUiTinyMarginEnd"
+                />
+
+                <Button
+                    press="closeAdminLogListFragment"
+                    text="{i18n>close}"
+                />
+            </Toolbar>
+        </footer>
+    </Dialog>
+</core:FragmentDefinition>

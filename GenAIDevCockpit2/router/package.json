@@ -1,0 +1,14 @@
+{
+    "name": "app-router",
+    "description": "App router",
+    "scripts": {
+        "start": "node node_modules/@sap/approuter/approuter.js"
+    },
+    "version": "1.0.0",
+    "main": "index.js",
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "@sap/approuter": "^19"
+    }
+}

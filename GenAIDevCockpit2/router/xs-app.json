@@ -1,0 +1,62 @@
+{
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/genai/(.*)$",
+      "target": "$1",
+      "destination": "GenAIDevCockpit2dest",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/cockpit/(.*)$",
+      "destination": "aicore_hanadb_replica",
+      "csrfProtection": false,
+      "authenticationType": "xsuaa",
+      "target": "/cockpit/$1"
+    },
+    {
+      "source": "^/deployments/(.*)$",
+      "destination": "aicore_api_med",
+      "csrfProtection": false,
+      "authenticationType": "xsuaa",
+      "target": "/deployments/$1"
+    },
+    {
+      "source": "^/lm/(.*)$",
+      "destination": "ai_core_dest",
+      "csrfProtection": false,
+      "authenticationType": "xsuaa",
+      "target": "/lm/$1"
+    },
+    {
+      "source": "^/user-api(.*)",
+      "target": "$1",
+      "service": "sap-approuter-userapi"
+    },
+    {
+      "source": "^(.*)$",
+      "target": "$1",
+      "service": "html5-apps-repo-rt",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^(?:/app|/app/.*)?/resources/(.*)$",
+      "target": "/resources/$1",
+      "authenticationType": "none",
+      "destination": "ui5"
+    },
+    {
+      "source": "^(?:/app|/app/.*)?/test-resources/(.*)$",
+      "target": "/test-resources/$1",
+      "authenticationType": "none",
+      "destination": "ui5"
+    }
+  ],
+  "responseHeaders": [
+    {
+      "name": "Content-Security-Policy",
+      "value": "frame-ancestors 'self' https://capgemini-service-sas---medallion-cg-pbs-genai-dev-gen-2046ba58.cfapps.eu10-004.hana.ondemand.com/**;"
+    }
+  ],
+  "welcomeFile": "/aidevcpnsproject1"
+}

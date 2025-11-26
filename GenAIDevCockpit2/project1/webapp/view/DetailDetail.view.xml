@@ -1,0 +1,161 @@
+<mvc:View
+    controllerName="aidevcp.ns.project1.controller.DetailDetail"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="dyID"
+        class="sapUiContentPadding sapUiResponsivePadding--header sapUiResponsivePadding--subHeader"
+    >
+        <!-- <f:title>
+            <f:DynamicPageTitle
+                class="addSpace"
+                id="title2"    
+            > -->
+                <headerContent>
+                    <VBox
+                        id="title3"
+                        width="100%"
+                        alignItems="Stretch"
+                        class="sapUiTinyMarginTop"
+                        justifyContent="SpaceBetween"
+                    >
+                        <HBox alignItems="Stretch">
+                            <Label
+                                text="{i18n>tknLim}:"
+                                class="sapUiTinyMarginTop"
+                            />
+                            <Text
+                            id="tokenText"
+                                text="{TokenLimit>/BS/gpt-4o/UsageToken} / {TokenLimit>/BS/gpt-4o/TotalToken}"
+                                class="sapUiTinyMarginTop"
+                            />
+                        </HBox>
+                        </VBox>
+                           </headerContent>
+                        <subHeader>
+			<OverflowToolbar height="100%" width="100%">
+            <VBox height="100%" width="100%">
+				<HBox
+                            width="100%"
+                            justifyContent="End"
+                            alignContent="End"
+                            class="sapUiTinyMarginBottom"
+                        >
+                            <Button
+                                text="{i18n>history}"
+                                id="history"
+                                press="openHistory"
+                                class="sapUiTinyMarginEnd"
+                            />
+                            <Button
+                                text="{i18n>export}"
+                                id="exportHistory"
+                                press="onpdfExport"
+                                class="sapUiTinyMarginEnd"
+                                enabled="false"
+                            />
+                            <Button
+                                text="{i18n>copy}"
+                                id="copyHistory"
+                                press="onCopyHistory"
+                                class=""
+                                enabled="false"
+                            />
+                        </HBox>
+			
+                        <Title
+                            text="{bindKeyVal>/bindKey}"
+                            wrapping="true"
+                            class="sapUiTinyMarginEnd"
+                        />
+                    </VBox>
+            </OverflowToolbar>
+		</subHeader>
+            <!-- </f:DynamicPageTitle> -->
+        <!-- </f:title> -->
+        <content>
+            <VBox>
+                <Panel
+                    id="aiResponsePanel"
+                    width="100%"
+                >
+                    <VBox>
+                        <Label text="{i18n>aiResponse}" showColon="true"/>
+                        <TextArea
+                            value="{airesponseDetailModel>/resp}"
+                            rows="18"
+                            width="100%"
+                        />
+                    </VBox>
+                </Panel>
+                <Panel
+                    id="historyPanel"
+                    width="100%"
+                    class="sapUiSmallMarginTop"
+                >
+                    <headerToolbar>
+                        <OverflowToolbar>
+                            <Title text="{i18n>history}" />
+                            <ToolbarSpacer />
+                            <Button
+                                text="{i18n>close}"
+                                press="historyClose"
+                            />
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <content>
+                        <List
+                            id="idList"
+                            items="{histM>/}"
+                        >
+                            <!-- <headerToolbar> -->
+                                <!-- <OverflowToolbar>
+                                    <Title id="prmHist" text="{i18n>prompt}" />
+                                </OverflowToolbar> -->
+                            <!-- </headerToolbar> -->
+                            <items>
+                                <StandardListItem
+                                    title="Prompt: {histM>promptHistory}"
+                                    description="AI Response: {histM>aiResponseHistory}"
+                                    wrapping="true"
+                                    wrapCharLimit="40"
+                                />
+                            </items>
+                        </List>
+
+                        <Toolbar>
+                            <ToolbarSpacer />
+                            <Button
+                                icon="sap-icon://thumb-up"
+                                press="likeH"
+                            />
+                            <Button
+                                icon="sap-icon://thumb-down"
+                                press="dislikeH"
+                            />
+                            <Button
+                                icon="sap-icon://download"
+                                press="downloadH"
+                            />
+                            <Button
+                                icon="sap-icon://copy"
+                                press="copyH"
+                            />
+                            <Button
+                                icon="sap-icon://synchronize"
+                                press="syncH"
+                            />
+                            <Button
+                                icon="sap-icon://overflow"
+                                press="overflowH"
+                            />
+                        </Toolbar>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
